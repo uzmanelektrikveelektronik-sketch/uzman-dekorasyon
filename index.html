@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uzman Dekorasyon</title>
-<meta name="description" content="Uzman Dekorasyon - Esenler, İstanbul. Banyo, mutfak, fayans-seramik, kapı-pencere, boya, alçıpan, parke, elektrik ve su tesisatı. Ücretsiz keşif: 0532 162 08 48.">
+<title>Uzman Dekor</title>
+<meta name="description" content="Uzman Dekor - Esenler, İstanbul. Banyo, mutfak, fayans-seramik, kapı-pencere, boya, alçıpan, parke, elektrik ve su tesisatı. Ücretsiz keşif: 0532 162 08 48.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -192,9 +192,9 @@ footer .kredi{flex-basis:100%;font-size:13px;opacity:.75}
 
 <header>
  <div class="in bar band" style="padding-block:8px">
-  <a class="logo" href="#ust" aria-label="Uzman Dekorasyon, sayfa başı">
+  <a class="logo" href="#ust" aria-label="Uzman Dekor, sayfa başı">
    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#e2703a"/><path d="M8 21 20 10l12 11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 19v11h16V19" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="M17 30v-6h6v6" fill="#fff"/></svg>
-   Uzman Dekorasyon
+   Uzman Dekor
   </a>
   <nav aria-label="Bölümler">
    <a href="#hizmetler">Hizmetler</a><a href="#isler-galeri">Yaptığımız işler</a><a href="#markalar">Markalar</a><a href="#secim">Malzeme seçimi</a><a href="#kesif">Keşif talebi</a><a href="#iletisim">İletişim</a>
@@ -388,7 +388,7 @@ footer .kredi{flex-basis:100%;font-size:13px;opacity:.75}
 </main>
 
 <footer class="band" style="padding-block:22px">
- <div class="in"><span>© <span id="yil"></span> Uzman Dekorasyon · Ev tadilat ve dekorasyon</span><span>Esenler, İstanbul · 0532 162 08 48</span><span class="kredi">Üst kısım, hizmet ve iletişim fotoğrafları örnek görseldir (<a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>).</span></div>
+ <div class="in"><span>© <span id="yil"></span> Uzman Dekor · Ev tadilat ve dekorasyon</span><span>Esenler, İstanbul · 0532 162 08 48</span><span class="kredi">Üst kısım, hizmet ve iletişim fotoğrafları örnek görseldir (<a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>).</span></div>
 </footer>
 
 <script>
@@ -539,7 +539,7 @@ $('#form').addEventListener('submit',e=>{
  const secili=[...document.querySelectorAll('#isler input:checked')].map(x=>x.value);
  if(!ad||tel.replace(/\D/g,'').length<10){$('#err').textContent='Lütfen adınızı ve telefon numaranızı yazın.';$('#done').classList.remove('on');(!ad?$('#ad'):$('#telno')).focus();return}
  $('#err').textContent='';
- metin=['Merhaba, Uzman Dekorasyon. Keşif talebim var.','',
+ metin=['Merhaba, Uzman Dekor. Keşif talebim var.','',
   'Ad soyad: '+ad,'Telefon: '+tel,
   $('#ilce').value.trim()?'İlçe / semt: '+temizle($('#ilce').value):'',
   'Yapılacak işler: '+(secili.length?secili.join(', '):'Belirtilmedi'),
