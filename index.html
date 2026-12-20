@@ -228,7 +228,7 @@ footer .kredi{flex-basis:100%;font-size:13px;opacity:.75}
     <a class="btn b2" href="tel:+905353358569">Hemen ara</a>
    </div>
    <div class="quick">
-    <span><b>0535 335 85 69</b>Telefon</span><span><b>0532 162 08 48</b>WhatsApp</span>
+    <span><b>0535 335 85 69</b>Telefon ve WhatsApp</span>
     <span><b>Esenler, İstanbul</b>Mimar Sinan Mahallesi</span>
    </div>
   </div>
@@ -362,7 +362,7 @@ footer .kredi{flex-basis:100%;font-size:13px;opacity:.75}
      <h3>Talebiniz hazır</h3>
      <pre id="mesaj"></pre>
      <div class="acts">
-      <a class="btn b1" id="wa" href="https://wa.me/905321620848">WhatsApp ile gönder</a>
+      <a class="btn b1" id="wa" href="https://wa.me/905353358569">WhatsApp ile gönder</a>
       <button class="btn b2" type="button" id="kopya">Metni kopyala</button>
      </div>
      <p class="err" id="kmsg" style="color:inherit;font-weight:400"></p>
@@ -402,8 +402,8 @@ footer .kredi{flex-basis:100%;font-size:13px;opacity:.75}
    </li>
    <li>
     <span class="cic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 8.5c.3 2.8 3.2 5.7 6 6l1.3-1.4-1.9-1-1 .8c-1-.4-1.9-1.3-2.3-2.3l.8-1-1-1.9z" fill="currentColor"/></svg></span>
-    <div><small>WhatsApp</small><a class="cval" href="https://wa.me/905321620848">0532 162 08 48</a><span class="cnote">Fotoğraf gönderin, ön bilgi verelim.</span></div>
-    <a class="btn b2" href="https://wa.me/905321620848">Mesaj yazın</a>
+    <div><small>WhatsApp</small><a class="cval" href="https://wa.me/905353358569">0535 335 85 69</a><span class="cnote">Fotoğraf gönderin, ön bilgi verelim.</span></div>
+    <a class="btn b2" href="https://wa.me/905353358569">Mesaj yazın</a>
    </li>
    <li>
     <span class="cic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#12403f"/></svg></span>
@@ -416,7 +416,7 @@ footer .kredi{flex-basis:100%;font-size:13px;opacity:.75}
 </main>
 
 <footer class="band" style="padding-block:22px">
- <div class="in"><span>© <span id="yil"></span> Uzman Dekor · Ev tadilat ve dekorasyon</span><span>Esenler, İstanbul · Tel: 0535 335 85 69 · WhatsApp: 0532 162 08 48</span><nav class="flinks" aria-label="Hizmet sayfaları"><a href="banyo-tadilati/">Banyo tadilatı</a><a href="mutfak-tadilati/">Mutfak tadilatı</a><a href="fayans-seramik-doseme/">Fayans ve seramik</a><a href="kapi-pencere-degisimi/">Kapı ve pencere</a><a href="boya-badana/">Boya ve badana</a><a href="alcipan-asma-tavan/">Alçıpan ve asma tavan</a><a href="parke-zemin-kaplama/">Parke ve zemin</a><a href="elektrik-tesisati/">Elektrik tesisatı</a><a href="su-tesisati/">Su tesisatı</a></nav><span class="kredi">Üst kısım, hizmet ve iletişim fotoğrafları örnek görseldir (<a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>).</span></div>
+ <div class="in"><span>© <span id="yil"></span> Uzman Dekor · Ev tadilat ve dekorasyon</span><span>Esenler, İstanbul · 0535 335 85 69</span><nav class="flinks" aria-label="Hizmet sayfaları"><a href="banyo-tadilati/">Banyo tadilatı</a><a href="mutfak-tadilati/">Mutfak tadilatı</a><a href="fayans-seramik-doseme/">Fayans ve seramik</a><a href="kapi-pencere-degisimi/">Kapı ve pencere</a><a href="boya-badana/">Boya ve badana</a><a href="alcipan-asma-tavan/">Alçıpan ve asma tavan</a><a href="parke-zemin-kaplama/">Parke ve zemin</a><a href="elektrik-tesisati/">Elektrik tesisatı</a><a href="su-tesisati/">Su tesisatı</a></nav><span class="kredi">Üst kısım, hizmet ve iletişim fotoğrafları örnek görseldir (<a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>).</span></div>
 </footer>
 
 <script>
@@ -576,13 +576,13 @@ $('#form').addEventListener('submit',e=>{
   $('#aciklama').value.trim()?'Açıklama: '+$('#aciklama').value.trim():''].filter((x,i)=>x||i===1).join('\n')
   +(liste.length?'\n\nSeçtiğim malzemeler:\n'+liste.map((x,i)=>`${i+1}. ${x.kat}: ${satir(x)}${alt(x)?' ('+alt(x)+')':''}`).join('\n'):'');
  $('#mesaj').textContent=metin;
- $('#wa').href='https://wa.me/905321620848?text='+encodeURIComponent(metin);
+ $('#wa').href='https://wa.me/905353358569?text='+encodeURIComponent(metin);
  $('#kmsg').textContent='Göndermek için “WhatsApp ile gönder”e dokunun; mesajı WhatsApp’ta siz gönderirsiniz.';
  $('#done').classList.add('on');
  $('#done').scrollIntoView({block:'nearest'});
 });
 $('#kopya').addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText(metin);$('#kmsg').textContent='Metin kopyalandı. WhatsApp’ta 0532 162 08 48 numarasına yapıştırıp gönderebilirsiniz.'}
+ try{await navigator.clipboard.writeText(metin);$('#kmsg').textContent='Metin kopyalandı. WhatsApp’ta 0535 335 85 69 numarasına yapıştırıp gönderebilirsiniz.'}
  catch{$('#kmsg').textContent='Kopyalanamadı; yukarıdaki metni seçip kopyalayabilirsiniz.'}
 });
 }
