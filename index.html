@@ -92,6 +92,16 @@ nav a{padding:10px 9px;font-size:15px}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:28px}
 .ggrid figure{margin:0;background:#173f3e;border-radius:12px;overflow:hidden}
 .ggrid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.gdon{position:relative;aspect-ratio:3/4;overflow:hidden}
+.gdon img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity 1s ease}
+.gdon img.on{opacity:1}
+.gdon .alt{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:26px 8px 4px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.gdon button{border:0;background:none;padding:0;width:26px;height:36px;display:grid;place-items:center;cursor:pointer;color:#fff}
+.gdon button i{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.55}
+.gdon button[aria-current=true] i{opacity:1;background:#e2703a;transform:scale(1.3)}
+.gdon .dur{width:36px}
+.gdon button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){.gdon img{transition:none}}
 .ggrid figcaption{padding:14px 16px}
 .ggrid figcaption b{display:block;font-size:18px}
 .ggrid figcaption span{color:#cfe1de;font-size:15px}
@@ -452,14 +462,26 @@ const svc=[
 ];
 $('#svc').innerHTML=svc.map(([k,t,d])=>`<article><img class="art" src="img/${k}.jpg" alt="${t} örnek fotoğrafı" loading="lazy" width="800" height="450"><div class="txt"><span class="ic"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">${ic[k]}</svg></span><div><h3><a href="${sl[k]}/">${t}</a></h3><p>${d}</p><span class="more">Detaylı bilgi →</span></div></div></article>`).join('');
 
-/* Yaptığımız işler: fotoğraflar gelince foto alanına resim dosyası yazılacak */
+/* Yaptığımız işler: foto alanına tek resim ya da ['a.jpg','b.jpg'] gibi birden çok resim yazılır; birden çoksa kendiliğinden değişir */
 const galeri=[
  {foto:'img/is-banyo-4.jpg',baslik:'Banyo tadilatı',aciklama:'Büyük ebat seramik, asma ahşap banyo dolabı, mermer görünümlü lavabo.'},
  {foto:'img/is-mutfak-1.jpg',baslik:'Mutfak yenileme',aciklama:'Parlak dolaplar, mermer görünümlü ada ve tezgâh, sarkıt aydınlatma.'},
  {foto:'',baslik:'Komple daire tadilatı',aciklama:'Fotoğraflar yakında eklenecek'}
 ];
 const kamera='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="52" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 18l4-7h12l4 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="36" r="10" fill="none" stroke="#e2703a" stroke-width="3"/></svg>';
-$('#galeri').innerHTML=galeri.map(g=>`<figure>${g.foto?`<img src="${g.foto}" alt="${g.baslik}" loading="lazy">`:`<div class="ph">${kamera}<span>Fotoğraf gelecek</span></div>`}<figcaption><b>${g.baslik}</b><span>${g.aciklama}</span></figcaption></figure>`).join('');
+$('#galeri').innerHTML=galeri.map(g=>`<figure>${Array.isArray(g.foto)&&g.foto.length>1?`<div class="gdon">${g.foto.map((f,i)=>`<img ${i?'data-':''}src="${f}" alt="${g.baslik} ${i+1}. fotoğraf"${i?' aria-hidden="true"':' class="on" loading="lazy"'}>`).join('')}<div class="alt">${g.foto.map((f,i)=>`<button type="button" class="nk" aria-label="${i+1}. fotoğrafı göster" aria-current="${!i}"><i></i></button>`).join('')}<button type="button" class="dur"></button></div></div>`:g.foto?`<img src="${g.foto}" alt="${g.baslik}" loading="lazy">`:`<div class="ph">${kamera}<span>Fotoğraf gelecek</span></div>`}<figcaption><b>${g.baslik}</b><span>${g.aciklama}</span></figcaption></figure>`).join('');
+document.querySelectorAll('.gdon').forEach(k=>{
+ const r=[...k.querySelectorAll('img')],n=[...k.querySelectorAll('.nk')],d=k.querySelector('.dur');
+ let i=0,ust=false,gor=false,dur=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const yukle=q=>{if(q.dataset.src){q.src=q.dataset.src;delete q.dataset.src}return q.decode().catch(()=>{})};
+ const git=async y=>{i=y;await yukle(r[y]);if(i!==y)return;r.forEach((q,j)=>{q.classList.toggle('on',j===y);j===y?q.removeAttribute('aria-hidden'):q.setAttribute('aria-hidden','true')});n.forEach((q,j)=>q.setAttribute('aria-current',j===y));if(gor)yukle(r[(y+1)%r.length])};
+ const yaz=()=>{d.setAttribute('aria-label',dur?'Fotoğrafları oynat':'Fotoğrafları durdur');d.innerHTML=dur?'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z" fill="currentColor"/></svg>':'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h3v12H3zM8 1h3v12H8z" fill="currentColor"/></svg>'};
+ yaz();d.onclick=()=>{dur=!dur;yaz()};n.forEach((q,j)=>q.onclick=()=>{git(j);dur=true;yaz()});
+ k.onpointerenter=e=>{if(e.pointerType==='mouse')ust=true};k.onpointerleave=()=>ust=false;
+ new IntersectionObserver(e=>{gor=e[e.length-1].isIntersecting;if(gor)yukle(r[(i+1)%r.length])},{threshold:.3}).observe(k);
+ setInterval(()=>{if(gor&&!dur&&!ust&&!document.hidden)git((i+1)%r.length)},3500);
+});
+
 
 const markalar=[
  ['Seramik ve fayans',['Kütahya Seramik','Kalebodur','Çanakkale Seramik','VitrA','Ege Seramik','Seranit']],
