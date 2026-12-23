@@ -61,9 +61,10 @@ nav a{padding:10px 9px;font-size:15px}
 
 /* hero */
 .hero{position:relative;background:#0c2423;color:#fff;min-height:clamp(560px,82vh,860px);display:flex;align-items:center;overflow:hidden}
-.hero .bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:60% 50%}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,36,35,.93) 0%,rgba(12,36,35,.8) 38%,rgba(12,36,35,.25) 68%,rgba(12,36,35,.05) 100%)}
-@media(max-width:760px){.hero .shade{background:rgba(12,36,35,.78)}}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,26,25,.9) 0%,rgba(10,26,25,.82) 34%,rgba(10,26,25,.5) 50%,rgba(10,26,25,0) 72%)}
+.hcopy .lead{max-width:500px}/*salon*/
+@media(max-width:760px){.hero .bg{height:300px}.hero .shade{background:linear-gradient(180deg,rgba(12,36,35,0) 0,rgba(12,36,35,0) 185px,#0c2423 298px)}.hero .hin{padding-top:225px}}
 .hin{position:relative;width:100%}
 .hcopy{max-width:600px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .hero h1{font-size:clamp(40px,5.6vw,64px)}
@@ -248,7 +249,7 @@ footer .kredi{flex-basis:100%;font-size:13px;opacity:.75}
 
 <main id="ust">
 <section class="hero">
- <img class="bg" src="img/hero.jpg" alt="" fetchpriority="high"><div class="shade"></div>
+ <img class="bg" src="img/salon-2000.jpg" srcset="img/salon-900.jpg 900w, img/salon-2000.jpg 2000w" sizes="100vw" alt="" fetchpriority="high"><div class="shade"></div>
  <div class="in hin band">
   <div class="hcopy">
    <p class="eye">Esenler, İstanbul · Ev tadilat ve dekorasyon</p>
