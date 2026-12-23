@@ -7,7 +7,7 @@
   var st=document.createElement('style');
   st.textContent='header .bar{flex-wrap:nowrap!important;gap:12px}header .logo{white-space:nowrap}header .tel{margin-left:auto}header nav{flex-wrap:nowrap}header nav a{white-space:nowrap}@media(max-width:1300px){header nav{gap:2px}header nav a{padding:10px 6px;font-size:14px}}@media(min-width:1121px) and (max-width:1200px){header nav{gap:0}header nav a{padding:10px 5px}header .logo{font-size:19px}header .tel{font-size:15px}}'
   +'.muzik{flex:none;width:44px;height:44px;margin-left:4px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}.muzik:hover{background:rgba(255,255,255,.26)}.muzik:focus-visible{outline:3px solid #fff;outline-offset:2px}'
-  +'@media(max-width:480px){header .bar{gap:8px!important}header .logo{font-size:17px!important;gap:7px!important;white-space:nowrap}header .logo img{width:40px;height:40px}header .tel{font-size:14px!important;white-space:nowrap}.muzik{margin-left:0;width:42px}}@media(max-width:350px){header .logo img{display:none}}@media print{.muzik{display:none}}';
+  +'@media(max-width:480px){header .bar{gap:8px!important}header .logo{font-size:17px!important;gap:7px!important;white-space:nowrap}header .logo svg{width:34px;height:34px}header .tel{font-size:14px!important;white-space:nowrap}.muzik{margin-left:0;width:42px}}@media(max-width:350px){header .logo svg{display:none}}@media print{.muzik{display:none}}';
   document.head.appendChild(st);
   var b=document.createElement('button');b.type='button';b.className='muzik';bar.appendChild(b);
   var a=new Audio();a.preload='none';a.loop=true;a.volume=.35;a.src='/muzik/aria.aac';
