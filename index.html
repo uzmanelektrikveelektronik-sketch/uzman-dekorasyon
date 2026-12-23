@@ -471,7 +471,7 @@ const galeri=[
  {ornek:1,foto:[1,2,3,4,5,6].map(n=>`img/fikir-mutfak-${n}.jpg`),baslik:'Mutfak fikirleri',aciklama:'Beğendiğiniz mutfağı söyleyin, ölçünüze göre fiyatını çıkaralım.'},
  {ornek:1,foto:[1,2,3,4,5,6].map(n=>`img/fikir-parke-${n}.jpg`),baslik:'Parke ve zemin fikirleri',aciklama:'Balıksırtı ya da düz parke: beğendiğinizi söyleyin, metrekarenize göre fiyatlandıralım.'},
  {ornek:1,foto:[1,2,3,4,5,6].map(n=>`img/fikir-tavan-${n}.jpg`),baslik:'Asma tavan fikirleri',aciklama:'Gizli LED, spot ve çizgi ışıklı tavan modelleri.'},
- {ornek:1,foto:[1,2,3,4,5,6].map(n=>`img/fikir-boru-${n}.jpg`),baslik:'Su tesisatı',aciklama:'Banyo ve mutfakta temiz su borularının ve atık su giderlerinin yenilenmesi.'},
+ {ornek:1,foto:[1,2,3,4,7,6].map(n=>`img/fikir-boru-${n}.jpg`),baslik:'Su tesisatı',aciklama:'Banyo ve mutfakta temiz su borularının ve atık su giderlerinin yenilenmesi.'},
  {ornek:1,foto:[1,2,3,4,5,6].map(n=>`img/fikir-elektrik-${n}.jpg`),baslik:'Elektrik tesisatı',aciklama:'Kablo çekimi, sigorta kutusu, priz ve anahtarların yenilenmesi.'},
 ];
 const kamera='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="52" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 18l4-7h12l4 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="36" r="10" fill="none" stroke="#e2703a" stroke-width="3"/></svg>';
@@ -620,5 +620,13 @@ $('#kopya').addEventListener('click',async()=>{
 });
 }
 </script>
+<style>
+.wabtn{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:10px;min-height:58px;padding:0 22px 0 16px;border-radius:999px;background:#12843f;color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.35);transition:background .2s}
+.wabtn:hover{background:#0e6f34}.wabtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wabtn svg{width:34px;height:34px;flex:none}
+@media(max-width:760px){.wabtn{width:60px;height:60px;padding:0;justify-content:center}.wabtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer{padding-bottom:96px!important}}
+@media print{.wabtn{display:none}}
+</style>
+<a class="wabtn" href="https://wa.me/905353358569?text=Merhaba%2C%20sitenizden%20yaz%C4%B1yorum.%20Tadilat%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4a16 16 0 0 0-13.700 24.200L4 36l8-2.200A16 16 0 1 0 20 4z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M14.500 12.500c1.200-1 2.200-.8 2.800.4l1 2.300c.3.8.1 1.400-.5 2l-.9 1c1.200 2.400 2.800 4 5.200 5.100l1.200-1.200c.6-.6 1.200-.7 2-.3l2.200 1.100c1.100.6 1.200 1.600.4 2.700-1.300 1.700-3.200 2.200-5.300 1.500-4.900-1.500-8.300-5-9.600-9.600-.5-2 .1-3.700 1.500-5z" fill="#fff"/></svg><span>WhatsApp'tan yazın</span></a>
 </body>
 </html>
