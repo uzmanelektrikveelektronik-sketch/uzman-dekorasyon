@@ -89,7 +89,7 @@ nav a{padding:10px 9px;font-size:15px}
 /* works gallery */
 .works{background:var(--pet);color:#fff}
 .works .lead{color:#cfe1de}
-.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:28px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),400px));gap:16px;margin-top:28px}
 .ggrid figure{margin:0;background:#173f3e;border-radius:12px;overflow:hidden}
 .ggrid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
 .gdon{position:relative;aspect-ratio:3/4;overflow:hidden}
@@ -259,7 +259,7 @@ footer .kredi{flex-basis:100%;font-size:13px;opacity:.75}
 <section id="isler-galeri" class="band works">
  <div class="in">
   <div class="sh"><h2>Tadilat ve dekorasyon çözümlerimiz</h2>
-  <p class="lead">Yaptığımız işlerden fotoğraflar ve size fikir verecek örnekler. Üzerinde “Örnek görsel” yazanlar fikir içindir.</p></div>
+  <p class="lead">Size fikir verecek örnekler. Beğendiğiniz tarzı söyleyin, evinize gelip ölçelim, fiyatını çıkaralım.</p></div>
   <div class="ggrid" id="galeri"></div> </div>
 </section>
 
@@ -468,7 +468,6 @@ $('#svc').innerHTML=svc.map(([k,t,d])=>`<article><img class="art" src="img/${k}.
 /* Yaptığımız işler: foto alanına tek resim ya da ['a.jpg','b.jpg'] gibi birden çok resim yazılır; birden çoksa kendiliğinden değişir */
 const galeri=[
  {ornek:1,foto:[1,2,3,4,5,6].map(n=>`img/fikir-banyo-${n}.jpg`),baslik:'Banyo fikirleri',aciklama:'Beğendiğiniz tarzı söyleyin, banyonuza göre fiyatını çıkaralım.'},
- {foto:'img/is-mutfak-1.jpg',baslik:'Mutfak yenileme',aciklama:'Parlak dolaplar, mermer görünümlü ada ve tezgâh, sarkıt aydınlatma.'},
  {foto:'',baslik:'Komple daire tadilatı',aciklama:'Fotoğraflar yakında eklenecek'}
 ];
 const kamera='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="52" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 18l4-7h12l4 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="36" r="10" fill="none" stroke="#e2703a" stroke-width="3"/></svg>';
