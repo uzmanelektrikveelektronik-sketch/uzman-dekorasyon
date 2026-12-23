@@ -102,6 +102,8 @@ nav a{padding:10px 9px;font-size:15px}
 .gdon .dur{width:36px}
 .gdon button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:6px}
 @media(prefers-reduced-motion:reduce){.gdon img{transition:none}}
+.ggrid figure{position:relative}
+.orn{position:absolute;z-index:1;top:12px;left:12px;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(12,36,35,.86);color:#fff;font-weight:700;font-size:14px}
 .ggrid figcaption{padding:14px 16px}
 .ggrid figcaption b{display:block;font-size:18px}
 .ggrid figcaption span{color:#cfe1de;font-size:15px}
@@ -220,7 +222,7 @@ footer .kredi{flex-basis:100%;font-size:13px;opacity:.75}
    Uzman Dekor
   </a>
   <nav aria-label="Bölümler">
-   <a href="#hizmetler">Hizmetler</a><a href="#isler-galeri">Yaptığımız işler</a><a href="#markalar">Markalar</a><a href="#secim">Malzeme seçimi</a><a href="#kesif">Keşif talebi</a><a href="#sss">SSS</a><a href="#iletisim">İletişim</a>
+   <a href="#hizmetler">Hizmetler</a><a href="#isler-galeri">Çözümlerimiz</a><a href="#markalar">Markalar</a><a href="#secim">Malzeme seçimi</a><a href="#kesif">Keşif talebi</a><a href="#sss">SSS</a><a href="#iletisim">İletişim</a>
   </nav>
   <a class="tel" href="tel:+905353358569">0535 335 85 69</a>
  </div>
@@ -231,7 +233,8 @@ footer .kredi{flex-basis:100%;font-size:13px;opacity:.75}
  <img class="bg" src="img/hero.jpg" alt="" fetchpriority="high"><div class="shade"></div>
  <div class="in hin band">
   <div class="hcopy">
-   <p class="eye">Esenler, İstanbul · Ev tadilat ve dekorasyon</p>`n   <h1>Evinizi baştan sona yeniliyoruz</h1>
+   <p class="eye">Esenler, İstanbul · Ev tadilat ve dekorasyon</p>
+   <h1>Evinizi baştan sona yeniliyoruz</h1>
    <p class="lead">Banyo, mutfak, fayans-seramik, kapı-pencere, boya ve elektrik: evinizin tadilat ve dekorasyonunu tek ekip olarak üstleniyoruz. Adresinize gelip keşif yapıyor, yazılı fiyat teklifimizi size gönderiyoruz.</p>
    <div class="acts">
     <a class="btn b1" href="#kesif">Keşif talep et</a>
@@ -255,8 +258,8 @@ footer .kredi{flex-basis:100%;font-size:13px;opacity:.75}
 
 <section id="isler-galeri" class="band works">
  <div class="in">
-  <div class="sh"><h2>Yaptığımız işler</h2>
-  <p class="lead">Tamamladığımız banyo, mutfak ve daire tadilatlarından önce ve sonra fotoğrafları.</p></div>
+  <div class="sh"><h2>Tadilat ve dekorasyon çözümlerimiz</h2>
+  <p class="lead">Yaptığımız işlerden fotoğraflar ve size fikir verecek örnekler. Üzerinde “Örnek görsel” yazanlar fikir içindir.</p></div>
   <div class="ggrid" id="galeri"></div> </div>
 </section>
 
@@ -431,7 +434,7 @@ footer .kredi{flex-basis:100%;font-size:13px;opacity:.75}
 </main>
 
 <footer class="band" style="padding-block:22px">
- <div class="in"><span>© <span id="yil"></span> Uzman Dekor · Ev tadilat ve dekorasyon</span><span>Esenler, İstanbul · 0535 335 85 69 · <a href="https://www.instagram.com/uzmandekorist/" target="_blank" rel="noopener">Instagram: @uzmandekorist</a></span><nav class="flinks" aria-label="Hizmet sayfaları"><a href="banyo-tadilati/">Banyo tadilatı</a><a href="mutfak-tadilati/">Mutfak tadilatı</a><a href="fayans-seramik-doseme/">Fayans ve seramik</a><a href="kapi-pencere-degisimi/">Kapı ve pencere</a><a href="boya-badana/">Boya ve badana</a><a href="alcipan-asma-tavan/">Alçıpan ve asma tavan</a><a href="parke-zemin-kaplama/">Parke ve zemin</a><a href="elektrik-tesisati/">Elektrik tesisatı</a><a href="su-tesisati/">Su tesisatı</a></nav><span class="kredi">Üst kısım, hizmet ve iletişim fotoğrafları örnek görseldir (<a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>).</span></div>
+ <div class="in"><span>© <span id="yil"></span> Uzman Dekor · Ev tadilat ve dekorasyon</span><span>Esenler, İstanbul · 0535 335 85 69 · <a href="https://www.instagram.com/uzmandekorist/" target="_blank" rel="noopener">Instagram: @uzmandekorist</a></span><nav class="flinks" aria-label="Hizmet sayfaları"><a href="banyo-tadilati/">Banyo tadilatı</a><a href="mutfak-tadilati/">Mutfak tadilatı</a><a href="fayans-seramik-doseme/">Fayans ve seramik</a><a href="kapi-pencere-degisimi/">Kapı ve pencere</a><a href="boya-badana/">Boya ve badana</a><a href="alcipan-asma-tavan/">Alçıpan ve asma tavan</a><a href="parke-zemin-kaplama/">Parke ve zemin</a><a href="elektrik-tesisati/">Elektrik tesisatı</a><a href="su-tesisati/">Su tesisatı</a></nav><span class="kredi">Üst kısım, hizmet, banyo fikirleri ve iletişim fotoğrafları örnek görseldir (<a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>).</span></div>
 </footer>
 
 <script>
@@ -464,12 +467,12 @@ $('#svc').innerHTML=svc.map(([k,t,d])=>`<article><img class="art" src="img/${k}.
 
 /* Yaptığımız işler: foto alanına tek resim ya da ['a.jpg','b.jpg'] gibi birden çok resim yazılır; birden çoksa kendiliğinden değişir */
 const galeri=[
- {foto:'img/is-banyo-4.jpg',baslik:'Banyo tadilatı',aciklama:'Büyük ebat seramik, asma ahşap banyo dolabı, mermer görünümlü lavabo.'},
+ {ornek:1,foto:[1,2,3,4,5,6].map(n=>`img/fikir-banyo-${n}.jpg`),baslik:'Banyo fikirleri',aciklama:'Beğendiğiniz tarzı söyleyin, banyonuza göre fiyatını çıkaralım.'},
  {foto:'img/is-mutfak-1.jpg',baslik:'Mutfak yenileme',aciklama:'Parlak dolaplar, mermer görünümlü ada ve tezgâh, sarkıt aydınlatma.'},
  {foto:'',baslik:'Komple daire tadilatı',aciklama:'Fotoğraflar yakında eklenecek'}
 ];
 const kamera='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="52" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 18l4-7h12l4 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="36" r="10" fill="none" stroke="#e2703a" stroke-width="3"/></svg>';
-$('#galeri').innerHTML=galeri.map(g=>`<figure>${Array.isArray(g.foto)&&g.foto.length>1?`<div class="gdon">${g.foto.map((f,i)=>`<img ${i?'data-':''}src="${f}" alt="${g.baslik} ${i+1}. fotoğraf"${i?' aria-hidden="true"':' class="on" loading="lazy"'}>`).join('')}<div class="alt">${g.foto.map((f,i)=>`<button type="button" class="nk" aria-label="${i+1}. fotoğrafı göster" aria-current="${!i}"><i></i></button>`).join('')}<button type="button" class="dur"></button></div></div>`:g.foto?`<img src="${g.foto}" alt="${g.baslik}" loading="lazy">`:`<div class="ph">${kamera}<span>Fotoğraf gelecek</span></div>`}<figcaption><b>${g.baslik}</b><span>${g.aciklama}</span></figcaption></figure>`).join('');
+$('#galeri').innerHTML=galeri.map(g=>`<figure>${g.ornek?'<span class="orn"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="20" fill="#e2703a"/><path d="M10 21 20 12l10 9M13 19v10h14V19" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Uzman Dekor · Örnek görsel</span>':''}${Array.isArray(g.foto)&&g.foto.length>1?`<div class="gdon">${g.foto.map((f,i)=>`<img ${i?'data-':''}src="${f}" alt="${g.baslik} ${i+1}. fotoğraf"${i?' aria-hidden="true"':' class="on" loading="lazy"'}>`).join('')}<div class="alt">${g.foto.map((f,i)=>`<button type="button" class="nk" aria-label="${i+1}. fotoğrafı göster" aria-current="${!i}"><i></i></button>`).join('')}<button type="button" class="dur"></button></div></div>`:g.foto?`<img src="${g.foto}" alt="${g.baslik}" loading="lazy">`:`<div class="ph">${kamera}<span>Fotoğraf gelecek</span></div>`}<figcaption><b>${g.baslik}</b><span>${g.aciklama}</span></figcaption></figure>`).join('');
 document.querySelectorAll('.gdon').forEach(k=>{
  const r=[...k.querySelectorAll('img')],n=[...k.querySelectorAll('.nk')],d=k.querySelector('.dur');
  let i=0,ust=false,gor=false,dur=matchMedia('(prefers-reduced-motion:reduce)').matches;
