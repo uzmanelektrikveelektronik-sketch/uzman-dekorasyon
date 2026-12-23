@@ -1,7 +1,10 @@
 (function(){
   var btn=document.querySelector('.wabtn');if(!btn)return;
   var K='uzman-karsilama';
-  try{if(sessionStorage.getItem(K))return}catch(e){}
+  // Çarpıyla kapatan, site içinde sayfa gezerken tekrar görmez; yeni girişte ve yenilemede yine çıkar
+  var nav=(performance.getEntriesByType('navigation')[0]||{}).type;
+  var icGezinti=nav!=='reload'&&document.referrer.indexOf(location.origin+'/')===0;
+  try{if(!icGezinti)sessionStorage.removeItem(K);else if(sessionStorage.getItem(K))return}catch(e){}
   var no='https://wa.me/905353358569?text=';
   var isler=[['Banyo','banyo tadilatı'],['Mutfak','mutfak tadilatı'],['Elektrik','elektrik tesisatı'],['Su tesisatı','su tesisatı'],['Boya','boya badana'],['Başka bir iş','başka bir iş']];
   var st=document.createElement('style');
@@ -18,7 +21,7 @@
   isler.forEach(function(i){var a=document.createElement('a');a.textContent=i[0];a.target='_blank';a.rel='noopener';a.href=no+encodeURIComponent('Merhaba, sitenizden yazıyorum. '+i[1].charAt(0).toLocaleUpperCase('tr')+i[1].slice(1)+' için bilgi almak istiyorum.');kutu.querySelector('div').appendChild(a)});
   function kapat(){kutu.remove();try{sessionStorage.setItem(K,'1')}catch(e){}}
   kutu.querySelector('button').addEventListener('click',kapat);
-  kutu.addEventListener('click',function(e){if(e.target.closest('a'))setTimeout(kapat,300)});
-  btn.addEventListener('click',kapat);
-  setTimeout(function(){document.head.appendChild(st);btn.before(kutu)},2500);
+  kutu.addEventListener('click',function(e){if(e.target.closest('a'))setTimeout(function(){kutu.remove()},300)});
+  btn.addEventListener('click',function(){kutu.remove()});
+  setTimeout(function(){document.head.appendChild(st);btn.before(kutu)},1500);
 })();
